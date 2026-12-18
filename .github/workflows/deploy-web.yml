@@ -1,0 +1,70 @@
+name: Deploy Website to GitHub Pages
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Detect Website Root
+        id: detect
+        run: |
+          # web-deploy-v1
+          PROJECT_DIR="."
+          if [ ! -f "./package.json" ] && [ ! -f "./index.html" ]; then
+            FOUND_PKG="$(find . -maxdepth 3 -not -path '*/.*' -not -path '*/node_modules/*' -name 'package.json' | head -n 1 || true)"
+            if [ -n "$FOUND_PKG" ]; then
+              PROJECT_DIR="$(dirname "$FOUND_PKG")"
+            else
+              FOUND_HTML="$(find . -maxdepth 3 -not -path '*/.*' -not -path '*/node_modules/*' -name 'index.html' | head -n 1 || true)"
+              if [ -n "$FOUND_HTML" ]; then
+                PROJECT_DIR="$(dirname "$FOUND_HTML")"
+              fi
+            fi
+          fi
+          PROJECT_DIR="$(cd "$PROJECT_DIR" && pwd)"
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Detected web root: $PROJECT_DIR"
+
+      - name: Prepare Static Website Directory
+        id: build_web
+        run: |
+          cd "$PROJECT_DIR"
+          TARGET_OUT="."
+          if [ ! -d "$TARGET_OUT" ]; then
+            TARGET_OUT="."
+          fi
+          touch "$TARGET_OUT/.nojekyll"
+          true
+          echo "artifact_path=$PROJECT_DIR/$TARGET_OUT" >> "$GITHUB_OUTPUT"
+          echo "Prepared static directory: $PROJECT_DIR/$TARGET_OUT"
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '${{ steps.build_web.outputs.artifact_path || steps.detect.outputs.project_dir }}'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

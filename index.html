@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahid Khan – Android Developer</title>
+<meta name="description" content="Shahid Khan builds Android apps, tools and games, mostly from his phone.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a href="#top" class="logo">Shahid Khan</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>I build Android apps <span class="nowrap">on my phone.</span></h1>
+      <p class="lead">I'm Shahid Khan. No laptop, no excuses: Termux, AI agents and GitHub Actions turn my ideas into APKs you can install today.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See what I've built</a>
+        <a class="btn" href="#contact">Say hello</a>
+      </div>
+    </div>
+
+    <div class="phone" aria-label="A phone running a build">
+      <div class="screen">
+        <div class="bar"><span></span><i>termux</i></div>
+        <pre id="log" aria-live="polite"></pre>
+        <div class="progress"><b id="fill"></b></div>
+        <button id="run" class="btn small">Run build</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Numbers">
+    <p><strong>10+</strong> apps planned and shipped</p>
+    <p><strong>0</strong> laptops used</p>
+    <p><strong>Kotlin</strong> + Jetpack Compose</p>
+  </section>
+
+  <section id="work" class="work">
+    <h2>Selected work</h2>
+    <ul id="projects">
+      <li>
+        <button class="row" aria-expanded="false">
+          <span class="name">Venom AI</span><span class="kind">AI builder app</span><span class="plus">+</span>
+        </button>
+        <div class="more"><p>An Android AI studio that builds websites and Android projects from ZIPs, with switchable AI providers and backups.</p></div>
+      </li>
+      <li>
+        <button class="row" aria-expanded="false">
+          <span class="name">Drop Code Studio</span><span class="kind">Mobile IDE</span><span class="plus">+</span>
+        </button>
+        <div class="more"><p>A Linux terminal and chat workspace on the phone, so code can be written, run and fixed without leaving the app.</p></div>
+      </li>
+      <li>
+        <button class="row" aria-expanded="false">
+          <span class="name">Jarvis Assistant</span><span class="kind">Voice AI</span><span class="plus">+</span>
+        </button>
+        <div class="more"><p>A voice assistant powered by Gemini with switchable personas and a HUD-style interface.</p></div>
+      </li>
+      <li>
+        <button class="row" aria-expanded="false">
+          <span class="name">Key Vault</span><span class="kind">Utility app</span><span class="plus">+</span>
+        </button>
+        <div class="more"><p>A tidy place to store and manage API keys, wrapped in a sci-fi dashboard look.</p></div>
+      </li>
+      <li>
+        <button class="row" aria-expanded="false">
+          <span class="name">Cash Opinion</span><span class="kind">Rewards app</span><span class="plus">+</span>
+        </button>
+        <div class="more"><p>A Firebase-backed rewards app with ads and content controlled live from an admin panel.</p></div>
+      </li>
+      <li>
+        <button class="row" aria-expanded="false">
+          <span class="name">Serpent Royale</span><span class="kind">3D web game</span><span class="plus">+</span>
+        </button>
+        <div class="more"><p>A battle-royale snake game in a single HTML file, rendered in 3D with Three.js.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="stack" class="stack">
+    <h2>What I build with</h2>
+    <div class="chips">
+      <span>Kotlin</span><span>Jetpack Compose</span><span>Firebase</span><span>GitHub Actions</span>
+      <span>Termux</span><span>React + Vite</span><span>Three.js</span><span>Gemini API</span>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Have an app in mind?</h2>
+    <p>Tell me what it should do. I'll tell you how fast it can ship.</p>
+    <a class="btn primary big" href="https://github.com/flexiblesoftwareopinion" target="_blank" rel="noopener">Find me on GitHub</a>
+  </section>
+</main>
+
+<footer><p>© <span id="year"></span> Shahid Khan. Built on a phone, of course.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
